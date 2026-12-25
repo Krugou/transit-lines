@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#171b1e" />
+    <meta name="description" content="A calm metro puzzle. Connect the stations and keep the passengers moving." />
+    <meta property="og:title" content="Transit Lines" />
+    <meta property="og:description" content="A calm metro puzzle. Connect the stations and keep the passengers moving." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Transit Lines</title>
+  </head>
+  <body>
+    <canvas id="map" role="img" data-label="map"></canvas>
+
+    <header id="top">
+      <div class="score">
+        <p><span class="sr" data-t="passengers"></span><strong id="count">0</strong></p>
+        <p id="date"></p>
+        <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+      </div>
+      <div class="controls">
+        <div class="group" role="group" data-label="speedGroup">
+          <button id="s0" type="button" data-label="pause"><svg viewBox="0 0 20 20"><path d="M6 4h3v12H6zM11 4h3v12h-3z" /></svg></button>
+          <button id="s1" type="button" data-label="normal"><svg viewBox="0 0 20 20"><path d="M6 4l9 6-9 6z" /></svg></button>
+          <button id="s2" type="button" data-label="fast"><svg viewBox="0 0 20 20"><path d="M3 4l7 6-7 6zM10 4l7 6-7 6z" /></svg></button>
+        </div>
+        <button id="sound" type="button">
+          <svg viewBox="0 0 20 20"><path d="M3 8v4h3l4 3.5v-11L6 8z" /><path class="on" d="M12.5 7.5a3.6 3.6 0 010 5M14.7 5.3a6.6 6.6 0 010 9.4" /><path class="off" d="M13 8l4 4M17 8l-4 4" /></svg>
+        </button>
+        <button class="lang" type="button" data-label="otherLang"></button>
+        <button id="help" type="button" data-label="help">?</button>
+      </div>
+    </header>
+
+    <footer id="bottom">
+      <p id="hint" role="status"></p>
+      <div id="panel" hidden></div>
+      <div class="dock">
+        <div id="lines" role="group" data-label="linesGroup"></div>
+        <div class="stock">
+          <span id="trains-box"><svg viewBox="0 0 24 16" aria-hidden="true"><rect x="1" y="2" width="22" height="12" rx="3" /></svg><span class="sr" data-t="freeTrains"></span> <b id="trains">3</b></span>
+          <span id="tunnels-box"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 15V9a10 7 0 0120 0v6h-5V10a5 4 0 00-10 0v5z" /></svg><span class="sr" data-t="freeTunnels"></span> <b id="tunnels">3</b></span>
+        </div>
+      </div>
+    </footer>
+    <p id="say" class="sr" role="status"></p>
+
+    <dialog id="intro" aria-labelledby="intro-title">
+      <svg class="mark" viewBox="0 0 240 70" aria-hidden="true">
+        <path d="M14 52h60l36-34h116" stroke="#e0685c" /><path d="M14 18h70l34 34h108" stroke="#52b09d" />
+        <circle cx="40" cy="52" r="9" /><path d="M97 21l12 20H85z" /><rect x="177" y="9" width="18" height="18" /><path d="M160 41l10 11-10 11-10-11z" />
+      </svg>
+      <h1 id="intro-title" data-t="title"></h1>
+      <p data-t="tagline"></p>
+      <p id="intro-best" class="dim"></p>
+      <div class="row">
+        <button id="play" class="main" type="button" data-t="play" autofocus></button>
+        <button class="lang" type="button" data-label="otherLang"></button>
+      </div>
+    </dialog>
+
+    <dialog id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title" data-t="help"></h2>
+      <ul id="rules"></ul>
+      <p class="dim keys" data-t="keys"></p>
+      <div class="row">
+        <button id="resume" class="main" type="button" data-t="resume" autofocus></button>
+        <button id="restart" type="button" data-t="newGame"></button>
+      </div>
+    </dialog>
+
+    <dialog id="upgrade" aria-labelledby="upgrade-title">
+      <h2 id="upgrade-title"></h2>
+      <p data-t="weekText"></p>
+      <div id="choices"></div>
+    </dialog>
+
+    <dialog id="over" aria-labelledby="over-title">
+      <h2 id="over-title" data-t="overTitle"></h2>
+      <p id="over-text"></p>
+      <p id="over-best"></p>
+      <div class="row">
+        <button id="again" class="main" type="button" data-t="again" autofocus></button>
+        <button class="lang" type="button" data-label="otherLang"></button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
