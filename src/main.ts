@@ -302,6 +302,14 @@ function restart(): void {
   view.layout(game, insets())
 }
 
+$('reset-scores').addEventListener('click', () => {
+  if (!confirm(t().resetConfirm)) return
+  best = { passengers: 0, days: 0 }
+  record = false
+  save('best', best)
+  showBest()
+})
+
 // --- Loop -------------------------------------------------------------------
 
 function handleEvents(): void {

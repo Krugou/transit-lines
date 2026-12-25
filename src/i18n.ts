@@ -46,6 +46,8 @@ const en = {
   bestIs: (n: number) => `Best score: ${n}`,
   again: 'Play again',
   newGame: 'New game',
+  resetScores: 'Reset scores',
+  resetConfirm: 'Reset your best score?',
   resume: 'Continue',
   rules: [
     'Drag from station to station to draw a line, or tap them one after another.',
@@ -117,6 +119,8 @@ const fi: Text = {
   bestIs: (n) => `Ennätys: ${n}`,
   again: 'Pelaa uudelleen',
   newGame: 'Uusi peli',
+  resetScores: 'Nollaa tulokset',
+  resetConfirm: 'Nollataanko ennätyksesi?',
   resume: 'Jatka',
   rules: [
     'Piirrä linja vetämällä asemalta toiselle tai napauttamalla asemia peräkkäin.',
